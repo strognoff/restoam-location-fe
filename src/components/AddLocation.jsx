@@ -1,0 +1,143 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+
+const API_BASE = import.meta.env.VITE_LOCATION_API || 'http://localhost:8081/restoam/locations';
+
+const emptyLocation = {
+  name: '',
+  addressLine1: '',
+  addressLine2: '',
+  city: '',
+  state: '',
+  postcode: '',
+  country: '',
+  notes: ''
+};
+
+function AddLocation() {
+  const [location, setLocation] = useState(emptyLocation);
+  const [saving, setSaving] = useState(false);
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setLocation({ ...location, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSaving(true);
+    axios.post(API_BASE, location)
+      .then(() => {
+        navigate('/');
+      })
+      .catch(error => {
+        console.error('Error creating location:', error);
+        alert('Failed to create location.');
+      })
+      .finally(() => setSaving(false));
+  };
+
+  return (
+    <div className="form-section">
+      <h2 className="section-title">Add Location</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="row g-3">
+          <div className="col-md-6">
+            <label className="form-label">Name</label>
+            <input
+              type="text"
+              className="form-control"
+              name="name"
+              value={location.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label">City</label>
+            <input
+              type="text"
+              className="form-control"
+              name="city"
+              value={location.city}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label">Address Line 1</label>
+            <input
+              type="text"
+              className="form-control"
+              name="addressLine1"
+              value={location.addressLine1}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label">Address Line 2</label>
+            <input
+              type="text"
+              className="form-control"
+              name="addressLine2"
+              value={location.addressLine2}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label">State</label>
+            <input
+              type="text"
+              className="form-control"
+              name="state"
+              value={location.state}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label">Postcode</label>
+            <input
+              type="text"
+              className="form-control"
+              name="postcode"
+              value={location.postcode}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="col-md-6">
+            <label className="form-label">Country</label>
+            <input
+              type="text"
+              className="form-control"
+              name="country"
+              value={location.country}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="col-12">
+            <label className="form-label">Notes</label>
+            <textarea
+              className="form-control"
+              name="notes"
+              value={location.notes}
+              onChange={handleChange}
+              rows="3"
+            />
+          </div>
+        </div>
+        <div className="mt-4 d-flex gap-2">
+          <button type="submit" className="btn btn-primary" disabled={saving}>
+            {saving ? 'Saving...' : 'Create Location'}
+          </button>
+          <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/')}>Cancel</button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+export default AddLocation;
