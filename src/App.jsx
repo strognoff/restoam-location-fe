@@ -14,6 +14,7 @@ function App() {
             <div className="navbar-nav">
               <Link className="nav-link" to="/">Locations</Link>
               <Link className="nav-link" to="/add">Add Location</Link>
+              <a className="nav-link" href={import.meta.env.VITE_ASSET_APP_URL || 'http://localhost:5173'} target="_blank" rel="noreferrer">Assets</a>
             </div>
           </div>
         </nav>

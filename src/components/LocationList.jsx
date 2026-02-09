@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 
 const API_BASE = import.meta.env.VITE_LOCATION_API || 'http://localhost:8081/restoam/locations';
+const ASSET_APP_URL = import.meta.env.VITE_ASSET_APP_URL || 'http://localhost:5173';
 
 const initialFilters = {
   name: '',
@@ -121,6 +122,7 @@ function LocationList() {
                     <th>City</th>
                     <th>Country</th>
                     <th>Created</th>
+                    <th>Assets</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -136,6 +138,16 @@ function LocationList() {
                       <td>{location.city}</td>
                       <td>{location.country}</td>
                       <td>{location.createdDate ? new Date(location.createdDate).toLocaleString() : '-'}</td>
+                      <td>
+                        <a
+                          className="btn btn-sm btn-outline-primary"
+                          href={`${ASSET_APP_URL}/assets?location=${encodeURIComponent(location.name)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          View Assets
+                        </a>
+                      </td>
                       <td>
                         <Link to={`/edit/${location.id}`} className="btn btn-sm btn-warning me-2">Edit</Link>
                         <button

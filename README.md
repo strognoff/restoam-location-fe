@@ -6,6 +6,7 @@ React + Vite frontend for managing RestoAM Locations.
 
 ```
 VITE_LOCATION_API=http://localhost:8081/restoam/locations
+VITE_ASSET_APP_URL=http://localhost:5173
 ```
 
 ## Run
