@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import EmptyState from './EmptyState';
 
 const API_BASE = import.meta.env.VITE_LOCATION_API || 'http://localhost:8081/restoam/locations';
 const ASSET_APP_URL = import.meta.env.VITE_ASSET_APP_URL || 'http://localhost:5173';
@@ -65,6 +66,15 @@ function LocationList() {
     setPage(0);
   };
 
+  const clearFilters = () => {
+    setFilters(initialFilters);
+    setPage(0);
+  };
+
+  const hasActiveFilters = () => {
+    return filters.name || filters.city || filters.country;
+  };
+
   return (
     <div>
       <div className="form-section mb-4">
@@ -111,6 +121,13 @@ function LocationList() {
 
         {loading ? (
           <p>Loading locations...</p>
+        ) : locations.length === 0 ? (
+          <EmptyState 
+            hasFilters={hasActiveFilters()}
+            onClearFilters={clearFilters}
+            entityName="Location"
+            createPath="/add"
+          />
         ) : (
           <>
             <div className="table-responsive">
