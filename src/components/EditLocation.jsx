@@ -4,6 +4,7 @@ import axios from 'axios';
 import CopyIdField from './CopyIdField';
 
 const API_BASE = import.meta.env.VITE_LOCATION_API || 'http://localhost:8081/restoam/locations';
+const ASSET_APP_URL = import.meta.env.VITE_ASSET_APP_URL || 'http://localhost:5173';
 
 const emptyLocation = {
   name: '',
@@ -150,6 +151,24 @@ function EditLocation() {
             />
           </div>
         </div>
+
+        {/* Quick Actions - Cross-linking */}
+        <div className="mt-4 p-3 bg-light rounded">
+          <h6 className="mb-2">Quick Actions</h6>
+          <a
+            href={`${ASSET_APP_URL}?location=${encodeURIComponent(location.name)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-outline-primary btn-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" className="me-1">
+              <path d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+              <path d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+            </svg>
+            View Assets at this Location
+          </a>
+        </div>
+
         <div className="mt-4 d-flex gap-2">
           <button type="submit" className="btn btn-primary" disabled={saving}>
             {saving ? 'Saving...' : 'Save Changes'}
