@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
+import CopyIdField from './CopyIdField';
 
 const API_BASE = import.meta.env.VITE_LOCATION_API || 'http://localhost:8081/restoam/locations';
 
@@ -63,6 +64,7 @@ function EditLocation() {
       <h2 className="section-title">Edit Location</h2>
       <form onSubmit={handleSubmit}>
         <div className="row g-3">
+          <CopyIdField id={id} label="Location ID" />
           <div className="col-md-6">
             <label className="form-label">Name</label>
             <input
